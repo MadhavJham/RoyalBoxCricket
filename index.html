@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Royal Box Cricket</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#020617;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+color:gold;
+font-size:40px;
+margin:0;
+}
+
+header p{
+margin:5px;
+font-size:18px;
+}
+
+nav{
+background:#1e293b;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-size:18px;
+}
+
+section{
+padding:40px;
+text-align:center;
+}
+
+#slotsContainer{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.slot{
+border-radius:10px;
+padding:15px;
+margin:8px;
+width:160px;
+font-weight:bold;
+}
+
+.available{
+background:#16a34a;
+}
+
+.booked{
+background:#dc2626;
+}
+
+button{
+margin-top:8px;
+padding:6px 12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.available button{
+background:white;
+}
+
+footer{
+background:#020617;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Royal Box Cricket</h1>
+<p>Where Royal Plays</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#slots">Slots</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+
+<h2>Welcome to Royal Box Cricket</h2>
+
+<p>Book your slot and enjoy cricket with friends!</p>
+
+<p><b>Price:</b> ₹700 per hour</p>
+
+<p>Balls are not included.</p>
+
+<p>Players must bring their own ball.</p>
+
+<p>Bat will be provided on the turf.</p>
+
+</section>
+
+<section id="slots">
+
+<h2>Today's Booking Slots</h2>
+
+<div id="slotsContainer"></div>
+
+</section>
+
+<section id="about">
+
+<h2>About Us</h2>
+
+<p>
+Royal Box Cricket provides a premium turf experience
+for cricket lovers. Perfect place for friends,
+practice matches and tournaments.
+</p>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p><b>Owner:</b> Anil Jham</p>
+
+<p><b>Phone:</b> +91 9528009021</p>
+
+</section>
+
+<footer>
+
+Royal Box Cricket © 2026
+
+</footer>
+
+<script>
+
+const container = document.getElementById("slotsContainer")
+
+let bookings = JSON.parse(localStorage.getItem("slots")) || {}
+
+for(let i=0;i<24;i++){
+
+let time = i + ":00 - " + (i+1) + ":00"
+
+let div = document.createElement("div")
+
+div.classList.add("slot")
+
+if(bookings[time]){
+
+div.classList.add("booked")
+
+div.innerHTML = `
+${time}<br>
+Booked by ${bookings[time]}
+`
+
+}
+
+else{
+
+div.classList.add("available")
+
+div.innerHTML = `
+${time}<br>
+Available<br>
+<button onclick="bookSlot('${time}')">Book</button>
+`
+
+}
+
+container.appendChild(div)
+
+}
+
+function bookSlot(time){
+
+let name = prompt("Enter your name")
+
+if(name){
+
+bookings[time] = name
+
+localStorage.setItem("slots",JSON.stringify(bookings))
+
+location.reload()
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
